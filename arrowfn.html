@@ -1,0 +1,20 @@
+<body>
+    <script>
+        function add(a,b){
+            var c = a+b;
+            return c;
+        }
+        let p = Number(prompt("Enter first value"));
+        let q = Number(prompt("Enter second value"));
+        document.write("Normal Function Sum of " + p + "and" + q + " are " + add(p,q)+ " <br><br>");
+
+        const add1 = (p,q) => p+q;
+        document.write("Arrow function Sum of " + p + " and " + q + " are " + add1(p,q)+ " <br><br>");
+        
+        const add2 = () => "hello";
+        document.write("Arrow function without parameter " + add2() + "<br><br>");
+
+        const add3 = (x) => x*x;
+        document.write("Arrow function with one parameter value" + p + "value" , add3(p));
+    </script>
+</body>

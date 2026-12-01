@@ -9,6 +9,7 @@ Sync starts automatically when you sign in to Windows.
 Internet is needed to push; failures are retried every 10 seconds.
 The .local-sync folder, .env files, and node_modules are ignored.
 Only saved changes are uploaded. Files in other folders are not synced.
+You do not need to run git add, commit, or push yourself for this folder.
 
 To check sync activity, open .local-sync\sync.log in this folder.
 To disable startup, press Win+R, enter shell:startup, and remove
