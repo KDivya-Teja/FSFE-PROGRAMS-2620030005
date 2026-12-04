@@ -14,7 +14,7 @@ async function getData() {
     // convert response to JSON
     let data = await response.json();
 
-    // display result
+    // display result     
     document.getElementById("output").innerText =
       "Name: " + data.name + 
       ", Email: " + data.email;
