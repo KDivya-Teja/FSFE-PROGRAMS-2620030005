@@ -1,0 +1,40 @@
+<html>
+<head>
+    <title>Registration Successful</title>
+</head>
+
+<body align="center">
+
+<h2>Student Registration Successful!</h2>
+<p>Thank You.</p>
+
+<h3>Student Details</h3>
+
+<p>Name: <span id="name"></span></p>
+<p>Email: <span id="email"></span></p>
+<p>Mobile: <span id="mobile"></span></p>
+<p>Gender: <span id="gender"></span></p>
+<p>Course: <span id="course"></span></p>
+<p>Address: <span id="address"></span></p>
+<p>Skills: <span id="skills"></span></p>
+<p>Percentage: <span id="percentage"></span></p>
+
+<script>
+
+    // Get data from URL
+    let params = new URLSearchParams(window.location.search);
+
+    // Display form data
+    document.getElementById("name").textContent = params.get("name");
+    document.getElementById("email").textContent = params.get("email");
+    document.getElementById("mobile").textContent = params.get("mobile");
+    document.getElementById("gender").textContent = params.get("gender");
+    document.getElementById("course").textContent = params.get("course");
+    document.getElementById("address").textContent = params.get("address");
+    document.getElementById("skills").textContent = params.getAll("skill").join(", ");
+    document.getElementById("percentage").textContent = params.get("percentage");
+
+</script>
+
+</body>
+</html>
