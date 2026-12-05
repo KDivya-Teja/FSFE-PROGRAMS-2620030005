@@ -1,8 +1,10 @@
 let form = document.getElementById("studentForm");
 let list = document.getElementById("studentList");
 let students = JSON.parse(localStorage.getItem("students")) || [];
+
 form.onsubmit = function (event) {
     event.preventDefault();
+
     let skills = [];
     for (let box of document.getElementsByName("skill")) {
         if (box.checked) {
@@ -24,8 +26,14 @@ function saveStudents() {
 function showStudents() {
     list.textContent = "";
     for (let i = 0; i < students.length; i++) {
+        let student = students[i];
         let item = document.createElement("li");
-        item.textContent = students[i].join(" | ") + " ";
+        if (Array.isArray(student)) {
+            item.textContent = student.join(" | ") + " ";
+        } else {
+            item.textContent = student.name + " | " + student.roll + " | "
+                + student.email + " | " + student.branch + " | " + student.skills + " ";
+        }
         let remove = document.createElement("button");
         remove.textContent = "Remove";
         remove.onclick = function () {
@@ -36,4 +44,5 @@ function showStudents() {
         list.appendChild(item);
     }
 }
+
 showStudents();
