@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Student Skill Registration</title>
+
     <style>
         main {
             max-width: 400px;
@@ -12,9 +13,42 @@
             box-shadow: 0 2px 10px lightgray;
         }
 
+        h2 {
+            background: #49435d;
+            color: white;
+            text-align: center;
+            margin: -15px -15px 15px;
+            padding: 12px;
+            font-size: 20px;
+        }
+
         button[type="submit"] {
             background: royalblue;
             color: white;
+        }
+
+        #studentList {
+            list-style: none;
+            padding: 0;
+        }
+
+        #studentList li {
+            background: #eef6fc;
+            border: 1px solid #c3d5e3;
+            border-radius: 6px;
+            padding: 10px;
+            margin-bottom: 10px;
+            overflow-wrap: anywhere;
+        }
+
+        #studentList button {
+            display: block;
+            margin: 8px 0 0 auto;
+            padding: 5px 10px;
+            background: #c94b38;
+            color: white;
+            border: 0;
+            border-radius: 4px;
         }
     </style>
 </head>
@@ -39,6 +73,7 @@
                 <option>ECE</option>
                 <option>IT</option>
             </select><br><br>
+
             Skills<br>
             <input type="checkbox" name="skill" value="HTML" aria-label="HTML"> HTML
             <input type="checkbox" name="skill" value="CSS" aria-label="CSS"> CSS
@@ -49,6 +84,7 @@
             <button type="reset">Clear</button>
         </form>
 
+        <hr>
         <h3>Registered Students</h3>
         <ul id="studentList"></ul>
     </main>
