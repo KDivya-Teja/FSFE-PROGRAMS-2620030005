@@ -1,11 +1,19 @@
 <html>
-    <body>
-        <h2 id="title">dom example</h2>
-        <p class="para">this is para</p>
-        <button id="btn">click me</button>
-        <script>
-            const heading=document.getElementById("title");
-            const paragraph=document.querySelector(".para");
-        </script>
-    </body>
+
+<body>
+<h2 id="title"> DOM EXAMPLE</h2>
+<p class="para">This is a paragraph </p>
+<button id="btn"> click me </button>
+<script>
+const heading = document.getElementById("title");
+const paragraph = document.getElementById("title");
+document.getElementById("btn").addEventListener ("click", function() {
+heading.innerText = "title change!";
+heading.style.color = "blue";
+paragraph.innerText = "Paragraph updated using queryselctor"
+paragraph.style.fontweight = "bold";
+});
+
+</script>
+</body>
 </html>
