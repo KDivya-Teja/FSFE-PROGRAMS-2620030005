@@ -1,59 +1,39 @@
 let form = document.getElementById("studentForm");
 let list = document.getElementById("studentList");
 let students = JSON.parse(localStorage.getItem("students")) || [];
-
 form.onsubmit = function (event) {
     event.preventDefault();
-
     let skills = [];
-    let boxes = document.getElementsByName("skill");
-
-    for (let box of boxes) {
+    for (let box of document.getElementsByName("skill")) {
         if (box.checked) {
             skills.push(box.value);
         }
     }
-
-    let student = {
-        name: document.getElementById("studentName").value,
-        roll: document.getElementById("roll").value,
-        email: document.getElementById("email").value,
-        branch: document.getElementById("branch").value,
-        skills: skills.join(", ")
-    };
-
-    students.push(student);
-    saveAndShow();
+    let name = document.getElementById("studentName").value;
+    let roll = document.getElementById("roll").value;
+    let email = document.getElementById("email").value;
+    let branch = document.getElementById("branch").value;
+    students.push([name, roll, email, branch, skills.join(", ")]);
+    saveStudents();
     form.reset();
 };
-
-function saveAndShow() {
+function saveStudents() {
     localStorage.setItem("students", JSON.stringify(students));
     showStudents();
 }
-
 function showStudents() {
     list.textContent = "";
-
     for (let i = 0; i < students.length; i++) {
-        let student = students[i];
         let item = document.createElement("li");
-
-        item.textContent = student.name + " (" + student.roll + ") | "
-            + student.email + " | " + student.branch + " | Skills: "
-            + (student.skills || "None") + " ";
-
-        let button = document.createElement("button");
-        button.textContent = "Remove";
-
-        button.onclick = function () {
+        item.textContent = students[i].join(" | ") + " ";
+        let remove = document.createElement("button");
+        remove.textContent = "Remove";
+        remove.onclick = function () {
             students.splice(i, 1);
-            saveAndShow();
+            saveStudents();
         };
-
-        item.appendChild(button);
+        item.appendChild(remove);
         list.appendChild(item);
     }
 }
-
 showStudents();
